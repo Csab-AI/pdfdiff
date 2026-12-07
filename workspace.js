@@ -1807,7 +1807,20 @@
       new Blob(
         [
           "\ufeff" +
-            rows.map((row) => row.map(C.csvCell).join(",")).join("\r\n"),
+            rows
+              .map((row, ri) =>
+                row
+                  .map((c, i) =>
+                    C.csvCell(
+                      (ri === 0 || i === 4 || i === 5 || i === 9) &&
+                        window.pdfdiffT
+                        ? window.pdfdiffT(c)
+                        : c,
+                    ),
+                  )
+                  .join(","),
+              )
+              .join("\r\n"),
         ],
         { type: "text/csv;charset=utf-8" },
       ),

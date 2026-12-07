@@ -1732,6 +1732,14 @@ async function renderPageImage(pdfDocument, maxSize) {
 }
 const AI_SYSTEM =
   "You are an experienced construction/engineering plan reviewer comparing drawing revisions during detailed design. You are precise, factual, and use professional AEC terminology.";
+function aiSystemPrompt() {
+  return (
+    AI_SYSTEM +
+    (window.pdfdiffLang === "hu"
+      ? " Write your entire answer in Hungarian, using standard Hungarian construction and design terminology."
+      : "")
+  );
+}
 function aiUserPrompt(e, t) {
   return `You have received AUTOMATICALLY and deterministically detected text differences between two versions (OLD → NEW) of a technical drawing. Detection was done by position-based text matching in software — YOU did not detect the text.${t ? " You have also been given images of the drawings for visual inspection (see below)." : " You do NOT see the drawing, only the finished difference list."}\n\nYour task is to INTERPRET the given differences. Strict rules:\n\n1. NEVER invent a change that is not in the list below. Work only from the given lines.\n2. Automatic detection can contain FALSE POSITIVES (a label that merely moved, or a mismatched pairing). The score is a heuristic matching score, not measured accuracy or probability. If a difference looks like a false positive, FLAG it — do not force an interpretation.\n3. If the professional meaning of a difference is uncertain from the data, say so openly.\n4. Respond in English, using professional construction terminology.\n\nThe task, in exactly this structure:\n\n## Summary\nA 2–3 sentence executive summary: what this revision is about, what to focus on in the design review meeting.\n\n## Substantive changes\nGroup RELATED differences into ONE finding (e.g. many uniformly shifted elevation points → "Elevations shifted uniformly by ~X m (N points)"). Next to each difference I have included the spatially nearest descriptive label ("[nearby element: ...]") — USE IT to NAME the building element the change belongs to. E.g. if "25.0 x 5.0 m → 25.0 x 6.0 m" comes with "[nearby element: reinforced concrete stormwater reservoir]", the finding is: "The stormwater reservoir grew from 25.0×5.0 m to 25.0×6.0 m". For each group give:\n- **[Category]** — one of: Dimension/geometry, Equipment/structure, Quantity, Elevation data, Routing/utilities, Plot data, or Other\n- a concise description of the change, **naming the specific element** (from the nearby label)\n- **Significance:** Design-critical / Moderate / Administrative\n- **Verify:** 1–2 sentences on consequences (structural, other disciplines, permits, quantities) — only if substantive\n${t ? '\n\nIMPORTANT — VISUAL INSPECTION: I have also attached images of the current page of both drawings (image 1 = OLD/A version, image 2 = NEW/B version). The text diff is the authoritative source for LABELS and DIMENSIONS. Your additional task on the images: look for GEOMETRIC / VISUAL differences the text diff cannot see — e.g. moved or resized lines, walls, structure outlines; added or removed symbols, hatching, routing; layout changes. Put your visual observations in a SEPARATE section ("## Visual observations"), and mark each as a visual finding (non-deterministic, to be verified). If image resolution is insufficient for a detail, say so. Do not repeat changes already listed in the text diff — only what is additionally visible.' : ""}\n\n## Possible false positives\nList differences that are probably not real design changes (matching errors, mere movement). If none: "No clear false positives identified."\n\n## Note\nOne sentence reminding that this is an AI interpretation of automatic detection, the final call belongs to the designer, and visual inspection of the drawing is not replaceable.\n\nThe list of differences:\n${e}`;
 }
@@ -1760,7 +1768,7 @@ async function callAnthropic(e, t, n, o) {
     body: JSON.stringify({
       model: t,
       max_tokens: 2e3,
-      system: AI_SYSTEM,
+      system: aiSystemPrompt(),
       messages: [{ role: "user", content: a }],
     }),
   });
@@ -1798,7 +1806,7 @@ async function callOpenAI(e, t, n, o) {
       model: t,
       max_completion_tokens: 2e3,
       messages: [
-        { role: "system", content: AI_SYSTEM },
+        { role: "system", content: aiSystemPrompt() },
         { role: "user", content: a },
       ],
     }),

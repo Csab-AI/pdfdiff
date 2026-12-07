@@ -11,6 +11,7 @@
 - **Batch workspace** for whole drawing packages: filename pairing, page pairing, excluded areas, CSV and PDF review reports
 - **Measurement, annotation and manual alignment**, plus optional local OCR (English / Hungarian) for scanned sheets
 - **Optional AI summary** with your own Anthropic or OpenAI key — off unless you use it
+- **English and Hungarian interface** (EN/HU button in the toolbar; Hungarian also for reports and AI answers)
 
 Built for contractors, designers and engineers who need to see exactly what changed between two issues of a drawing.
 
@@ -22,7 +23,7 @@ Serve this directory over HTTP (or deploy it as static files, for example with G
 python3 -m http.server 8001 --bind 127.0.0.1
 ```
 
-There is no application build, backend, package installation or mandatory API key. Keep `index.html`, `app.js`, `core.js`, `workspace.js`, `styles.css` and `assets/` together. Use a modern browser with Web Crypto, native dialogs, canvas and Web Workers. Automated validation runs in Chromium; directory selection depends on browser support. Use a secure context (HTTPS, or localhost for development) for file fingerprinting.
+There is no application build, backend, package installation or mandatory API key. Keep `index.html`, `app.js`, `core.js`, `i18n.js`, `workspace.js`, `styles.css` and `assets/` together. Use a modern browser with Web Crypto, native dialogs, canvas and Web Workers. Automated validation runs in Chromium; directory selection depends on browser support. Use a secure context (HTTPS, or localhost for development) for file fingerprinting.
 
 ## Review a package
 
