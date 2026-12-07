@@ -3,18 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-VN31P701V7"
-    ></script>
-    <script>
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      ((window.dataLayer = window.dataLayer || []),
-        gtag("js", new Date()),
-        gtag("config", "G-VN31P701V7"));
-    </script>
     <title>Free PDF Comparison Tool for Technical Drawings — pdfdiff</title>
     <meta
       name="description"
@@ -22,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="free pdf comparison, compare pdf drawings, drawing revision comparison, pdf diff, construction drawing compare, blueprint comparison, overlay pdf drawings, bluebeam alternative free"
+      content="free pdf comparison, compare pdf drawings, drawing revision comparison, pdf diff, construction drawing compare, blueprint comparison, overlay pdf drawings"
     />
     <meta name="author" content="Csaba Darabos" />
     <meta name="robots" content="index, follow" />
@@ -520,10 +508,14 @@
               placeholder="sk-..."
             />
             <div class="ai-hint">
-              Your key is stored only in your browser (localStorage) and sent
-              only to the selected AI provider's API. It never touches GitHub or
-              any other server. <span id="aiKeyLink"></span>
+              By default your key is kept only for this browser tab session
+              and sent only to the selected AI provider's API. It never touches
+              GitHub or any other server. <span id="aiKeyLink"></span>
             </div>
+            <label class="ai-hint" style="display:flex;gap:6px;align-items:center;cursor:pointer;">
+              <input type="checkbox" id="aiRemember" />
+              Remember the key on this device (stored in this browser until you clear it)
+            </label>
             <div
               style="
                 margin-top: 8px;
@@ -627,9 +619,9 @@
         <div id="aiOut" style="display: none"></div>
       </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" integrity="sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="core.js"></script>
     <script src="app.js"></script>
     <script src="workspace.js"></script>

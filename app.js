@@ -138,6 +138,7 @@ async function loadF(file, side) {
   try {
     const document = await pdfjsLib.getDocument({
       data: new Uint8Array(await file.arrayBuffer()),
+      isEvalSupported: false,
     }).promise;
     if (version !== sourceVersions[side]) {
       await document.destroy();
@@ -1581,6 +1582,26 @@ function lsGet(e, t) {
     return t;
   }
 }
+function keyGet(p) {
+  try {
+    return (
+      sessionStorage.getItem("pcp_key_" + p) ??
+      localStorage.getItem("pcp_key_" + p) ??
+      ""
+    );
+  } catch (e) {
+    return "";
+  }
+}
+function keySet(p, v) {
+  const remember = !!$("aiRemember")?.checked;
+  try {
+    sessionStorage.setItem("pcp_key_" + p, v);
+    remember
+      ? localStorage.setItem("pcp_key_" + p, v)
+      : localStorage.removeItem("pcp_key_" + p);
+  } catch (e) {}
+}
 function lsSet(e, t) {
   try {
     localStorage.setItem(e, t);
@@ -1601,11 +1622,18 @@ function fillModelDropdown(e) {
   t.value = o ? e : "__custom__";
 }
 function aiLoadSettings() {
+  try {
+    const r = $("aiRemember");
+    r &&
+      (r.checked = ["anthropic", "openai"].some(
+        (p) => localStorage.getItem("pcp_key_" + p) !== null,
+      ));
+  } catch (e) {}
   ((aiProvider = lsGet("pcp_provider", "anthropic")),
     document
       .querySelectorAll("#aiProv button")
       .forEach((e) => e.classList.toggle("on", e.dataset.p === aiProvider)),
-    ($("aiKey").value = lsGet("pcp_key_" + aiProvider, "")));
+    ($("aiKey").value = keyGet(aiProvider)));
   const e = lsGet("pcp_model_" + aiProvider, "") || AI_DEFAULTS[aiProvider];
   (($("aiModel").value = e),
     fillModelDropdown(e),
@@ -1804,7 +1832,7 @@ async function aiSend() {
   const e = $("aiKey").value.trim(),
     t = $("aiModel").value.trim() || AI_DEFAULTS[aiProvider];
   if (!e) return void $("aiKey").focus();
-  (lsSet("pcp_key_" + aiProvider, e),
+  (keySet(aiProvider, e),
     lsSet("pcp_model_" + aiProvider, t),
     lsSet("pcp_provider", aiProvider));
   const n = buildPayload();
@@ -2066,7 +2094,7 @@ async function generateReport() {
         document
           .querySelectorAll("#aiProv button")
           .forEach((t) => t.classList.toggle("on", t === e)),
-        ($("aiKey").value = lsGet("pcp_key_" + aiProvider, "")));
+        ($("aiKey").value = keyGet(aiProvider)));
       const t = lsGet("pcp_model_" + aiProvider, "") || AI_DEFAULTS[aiProvider];
       (($("aiModel").value = t),
         fillModelDropdown(t),

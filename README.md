@@ -1,6 +1,18 @@
-# pdfdiff
+# pdfdiff — free PDF comparison for technical drawings
 
-Compare two issues of technical PDF drawings in your browser. The existing single-page overlay, swipe, measurement and annotation tools remain available. **Batch workspace** adds complete drawing-package review.
+**[▶ Open pdfdiff in your browser](https://csab-ai.github.io/pdfdiff/)** — no install, no account. Comparison runs on your device; your PDFs are not uploaded anywhere.
+
+![pdfdiff – free PDF comparison for technical drawings](og-image.png)
+
+**What it does**
+
+- **Overlay, side-by-side and swipe** views of two drawing revisions, with blink and opacity control
+- **Text and dimension changes** listed one by one, even when the two issues use shifted coordinates
+- **Batch workspace** for whole drawing packages: filename pairing, page pairing, excluded areas, CSV and PDF review reports
+- **Measurement, annotation and manual alignment**, plus optional local OCR (English / Hungarian) for scanned sheets
+- **Optional AI summary** with your own Anthropic or OpenAI key — off unless you use it
+
+Built for contractors, designers and engineers who need to see exactly what changed between two issues of a drawing.
 
 ## Run
 
@@ -38,7 +50,7 @@ Project JSON files contain results and image excerpts, but **not original PDFs o
 
 AI interpretation is optional and uses the existing provider-key controls. By default only the previewed text differences are sent. If drawing images are enabled, configured exclusion rectangles are masked first. AI responses are scoped to the source files, page and comparison settings; late responses are discarded after navigation or recomputation. Bulk processing itself never makes paid AI calls.
 
-PDF.js, jsPDF, AutoTable and optional JSZip load from `cdnjs.cloudflare.com`. Fonts use Google Fonts; OCR loads pinned Tesseract 5.1.1 code and English/Hungarian models through `cdn.jsdelivr.net`. Downloaded OCR data can be cached by the browser. The report font is bundled under `assets/` with its SIL Open Font License. Google Analytics is optional and is not needed for comparison.
+PDF.js, jsPDF, AutoTable and optional JSZip load from `cdnjs.cloudflare.com`. Fonts use Google Fonts; OCR loads pinned Tesseract 5.1.1 code and English/Hungarian models through `cdn.jsdelivr.net`. Downloaded OCR data can be cached by the browser. The report font is bundled under `assets/` with its SIL Open Font License. The app contains no analytics or tracking.
 
 ## Tests
 
@@ -59,3 +71,20 @@ PDFDIFF_TEST_OCR=1 python3 tests/browser_smoke.py
 ```
 
 In cloud machines where Chromium does not trust the platform HTTPS proxy but the system Python CA bundle does, set `PDFDIFF_TLS_BRIDGE=1` for the test. This test-only bridge retrieves public CDN/font assets with normal system TLS verification. It does not disable certificate checks, add trust anchors, change application source paths, or intercept AI endpoints. The tests locally stub the AI function to exercise response races without credentials.
+
+## Security notes
+
+- PDF.js runs with `isEvalSupported: false`, which blocks the font-based script injection described in CVE-2024-4367.
+- Third-party libraries are pinned to exact versions and loaded with Subresource Integrity hashes.
+- An AI key is kept for the current tab session unless you tick **Remember the key on this device**.
+
+## Author
+
+Made by **Csaba Darabos** — construction project director and automation developer.
+[LinkedIn](https://www.linkedin.com/in/darabos-csaba) · [daraboscsaba.com](https://www.daraboscsaba.com) · [GitHub](https://github.com/Csab-AI)
+
+If pdfdiff saves you time, a ⭐ on this repository helps other people find it.
+
+## License
+
+[MIT](LICENSE)

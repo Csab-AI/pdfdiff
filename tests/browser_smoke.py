@@ -66,7 +66,7 @@ with TemporaryDirectory(prefix='pdfdiff-e2e-') as tmp:
                         with urlopen(url,timeout=60) as response:cache[url]=(response.read(),response.headers.get('content-type','application/octet-stream'))
                     body,mime=cache[url];route.fulfill(status=200,body=body,headers={'content-type':mime,'access-control-allow-origin':'*'})
                 ctx.route(re.compile(r'^https://(?:cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)/'),verified)
-            # Optional analytics is unrelated to comparison; tests do not send telemetry.
+            # The app has no analytics; block the host anyway so tests never send telemetry.
             ctx.route('https://www.googletagmanager.com/**',lambda r:r.abort())
             return ctx
         ctx=context();page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))

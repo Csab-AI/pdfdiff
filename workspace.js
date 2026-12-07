@@ -247,12 +247,22 @@
     invalidateAnalysis();
   }
   const libraryPromises = new Map();
+  const LIBRARY_INTEGRITY = {
+    "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js":
+      "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG",
+    "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js":
+      "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F",
+  };
   function loadLibrary(url, test) {
     if (test()) return Promise.resolve();
     if (libraryPromises.has(url)) return libraryPromises.get(url);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = url;
+      if (LIBRARY_INTEGRITY[url]) {
+        script.integrity = LIBRARY_INTEGRITY[url];
+        script.crossOrigin = "anonymous";
+      }
       script.onload = () =>
         test()
           ? resolve()
@@ -531,6 +541,7 @@
       throw new Error(`Reattach the original PDF: ${fileLabel(file)}`);
     const task = pdfjsLib.getDocument({
       data: new Uint8Array(await file.file.arrayBuffer()),
+      isEvalSupported: false,
     });
     try {
       return await task.promise;
