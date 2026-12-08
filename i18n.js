@@ -161,6 +161,27 @@
       "Készült a pdfdiff-fel (csab-ai.github.io/pdfdiff) — Készítette: Darabos Csaba · Determinisztikus szövegelemzés",
     "Report error:": "Jelentéshiba:",
     "Processing error:": "Feldolgozási hiba:",
+    // Geometry diff
+    "Geometry diff": "Geometria-eltérés",
+    "Compare the line work of the drawings (walls, dimensions lines, symbols)":
+      "A tervek vonalainak összevetése (falak, méretvonalak, jelek)",
+    "Geometry changes": "Geometriai változások",
+    Scale: "Méretarány",
+    "Measure calibration": "Mérési kalibráció",
+    "Paper (1:1)": "Papír (1:1)",
+    "Show changed lines on the drawing": "Változott vonalak megjelenítése a terven",
+    "Load both PDFs first.": "Előbb töltsd be mindkét PDF-et.",
+    "Reading the line work of both drawings…": "A két terv vonalainak beolvasása…",
+    "At least one page has no vector line work (for example a scanned drawing). Use Overlay/Blink or the batch workspace's visual comparison.":
+      "Legalább egy oldalon nincs vektoros vonalrajz (pl. szkennelt terv). Használd a Rárakás/Villogtatás funkciót vagy a kötegelt munkaterület képi összevetését.",
+    Moved: "Elmozdult",
+    Modified: "Módosult",
+    Shift: "Elmozdulás",
+    "New line work": "Új vonalak",
+    "Removed line work": "Törölt vonalak",
+    Area: "Terület",
+    "No geometry differences at the selected tolerance. This is not a guarantee that the drawings are identical.":
+      "A választott tűréssel nincs geometriai eltérés. Ez nem garantálja, hogy a tervek azonosak.",
     // Batch workspace
     "Batch workspace": "Kötegelt munkaterület",
     "PDFDIFF / REVISION REVIEW": "PDFDIFF / REVÍZIÓ-ÁTNÉZÉS",
@@ -337,6 +358,11 @@
   };
 
   const P = [
+    [/^Automatically aligned from text labels: ΔX (-?\d+) ΔY (-?\d+)\. Use ⊞ Align if this is wrong\.$/,
+      "Automatikus illesztés a szöveges feliratok alapján: ΔX $1 ΔY $2. Ha hibás, használd a ⊞ Illesztést."],
+    [/^(No measure calibration on this page, 1:100 is assumed\. )?(\d+) \/ (\d+) line segments compared in (\d+) ms\.( Very large page: only part of the line work was read\.)?$/,
+      (m, cal, a, b, ms, big) => (cal ? "Ezen az oldalon nincs mérési kalibráció, 1:100-as méretarányt feltételezünk. " : "") +
+        a + " / " + b + " vonalszakasz összevetve " + ms + " ms alatt." + (big ? " Nagyon nagy oldal: a vonalrajznak csak egy része lett beolvasva." : "")],
     [/^⚠ Only (\d+) common anchors — too few for reliable matching\. Results may be uncertain\. Try ⊞ Align to roughly position the two drawings first\.$/,
       "⚠ Csak $1 közös horgonypont — ez kevés a megbízható párosításhoz. Az eredmény bizonytalan lehet. Előbb a ⊞ Illesztéssel igazítsd nagyjából egymáshoz a két tervet."],
     [/^(\d+) labels match\.$/, "$1 felirat egyezik."],
